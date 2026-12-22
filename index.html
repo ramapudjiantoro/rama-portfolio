@@ -59,9 +59,16 @@
   .work-card h3 { font-size: 23px; margin-bottom: 10px; }
   .work-card .desc { color: var(--muted); font-size: 15.5px; line-height: 1.6; margin-bottom: 22px; }
   .work-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .work-link { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14.5px; color: var(--gold); transition: gap .15s; }
+  .work-link { white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14.5px; color: var(--gold); transition: gap .15s; }
   .work-card:hover .work-link { gap: 11px; }
   .work-outcome { font-family: var(--font-mono); font-size: 12px; color: var(--green); }
+
+  /* Full-width card: portrait phone screenshots beside the text */
+  .work-card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .work-card.wide .work-thumb { height: 300px; overflow: hidden; border-bottom: 0; border-right: 1px solid var(--border); }
+  .work-card.wide .work-body { justify-content: center; }
+  .work-card.wide .work-foot { margin-top: 0; }
+  .work-thumb .phones { height: 100%; border: 0; border-radius: 0; align-items: flex-start; padding: 28px 24px 0; }
 
   /* ── Focus list: sticky title left, one item at a time right ── */
   .focus { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
@@ -153,6 +160,8 @@
     .hero-grid, .story-intro, .focus { grid-template-columns: 1fr; }
     .hero-photo { justify-self: start; margin-top: 10px; }
     .work-grid { grid-template-columns: 1fr; }
+    .work-card.wide { display: flex; }
+    .work-card.wide .work-thumb { height: 220px; border-right: 0; border-bottom: 1px solid var(--border); }
     .focus { gap: 20px; }
     .focus-head { position: static; height: auto; padding-top: 0; }
     .focus-items { padding: 0; }
@@ -306,6 +315,28 @@
           <div class="work-foot">
             <span class="work-link">Read case study <svg width="16" height="16"><use href="#i-arrow"/></svg></span>
             <span class="work-outcome">0 manual follow-ups</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card work-card wide reveal" href="omah-kebon.html">
+        <div class="work-thumb">
+          <div class="phones">
+            <img src="assets/omah-kebon-pengajuan.webp" width="600" height="1299" loading="lazy" alt="">
+            <img src="assets/omah-kebon-absen.webp" width="600" height="1299" loading="lazy" alt="Omah Kebon attendance app home screen">
+            <img src="assets/omah-kebon-riwayat.webp" width="600" height="1299" loading="lazy" alt="">
+          </div>
+        </div>
+        <div class="work-body">
+          <div class="work-meta">
+            <span class="pill live"><span class="dot"></span>Live</span>
+            <span class="work-cat">Web app &middot; Attendance</span>
+          </div>
+          <h3>Omah Kebon</h3>
+          <p class="desc">Staff clock in from their own phones with one tap, instead of a fingerprint machine that kept failing.</p>
+          <div class="work-foot">
+            <span class="work-link">Read case study <svg width="16" height="16"><use href="#i-arrow"/></svg></span>
+            <span class="work-outcome">no fingerprint machine</span>
           </div>
         </div>
       </a>
