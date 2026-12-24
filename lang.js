@@ -29,7 +29,7 @@
     'Automation, websites &amp; AI systems for small business owners. Built and run from Solo, Indonesia.': 'Otomasi, website &amp; sistem AI untuk pemilik usaha kecil. Dibuat dan dijalankan dari Solo, Indonesia.',
     'Websites, automation &amp; AI systems for service businesses. Built and run from Solo, Indonesia.': 'Website, otomasi &amp; sistem AI untuk usaha jasa. Dibuat dan dijalankan dari Solo, Indonesia.',
     '© 2026 Anugrah Putra Pertama Pudjiantoro (Rama Pudjiantoro). All rights reserved.': '© 2026 Anugrah Putra Pertama Pudjiantoro (Rama Pudjiantoro). Hak cipta dilindungi.',
-    'Built with intent · ramapudjiantoro.com': 'Dibuat dengan niat · ramapudjiantoro.com',
+    'Built with intent · ramapudjiantoro.site': 'Dibuat dengan niat · ramapudjiantoro.site',
 
     /* ── Home: hero ── */
     'Rama Pudjiantoro — Automation, web & AI for small business owners': 'Rama Pudjiantoro — Otomasi, website & AI untuk pemilik usaha kecil',
