@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rama Pudjiantoro — Automation, web & AI for small business owners</title>
-<meta name="description" content="Anugrah Putra Pertama Pudjiantoro (Rama Pudjiantoro) runs a guest house and builds the automation, websites, and AI systems that take manual work off small business owners.">
+<title>Rama Pudjiantoro — Staff attendance, automation & websites for small businesses</title>
+<meta name="description" content="Rama Pudjiantoro builds staff attendance apps, automation, and websites for small businesses in Indonesia.">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
@@ -13,31 +13,6 @@
 <link rel="stylesheet" href="site.css">
 <script src="lang.js"></script>
 <style>
-  /* ── Hero ─────────────────────────────────────────────── */
-  .hero { padding: 112px 0 60px; overflow-x: clip; min-height: 88vh; display: flex; align-items: center; }
-  .hero > .wrap { width: 100%; }
-  .hero-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 56px; align-items: center; }
-  .hero h1 { font-size: clamp(32px, 4.4vw, 56px); margin-bottom: 20px; white-space: nowrap; line-height: 1.12; }
-  .hero h1 .gold { color: var(--gold); }
-  .hero-sub { font-size: 19px; color: var(--text); max-width: 500px; margin-bottom: 34px; line-height: 1.5; }
-  .hero-sub span { color: var(--muted); }
-  .hero-cta { display: flex; gap: 13px; flex-wrap: wrap; }
-
-  .hero-photo { position: relative; justify-self: end; }
-  .hero-photo .frame { width: 300px; height: 370px; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); position: relative; }
-  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: grayscale(0.15) contrast(1.02); }
-  .hero-photo .frame::after { content:""; position:absolute; inset:0; background: linear-gradient(to top, rgba(14,14,15,0.55), transparent 45%); }
-  .hero-badge {
-    position: absolute; left: -22px; bottom: 26px; z-index: 3;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 13px 16px; display: flex; align-items: center; gap: 11px;
-    box-shadow: 0 18px 40px -18px rgba(0,0,0,0.8);
-  }
-  .hero-badge .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(74,222,128,0.18); }
-  .hero-badge .t { font-size: 12px; color: var(--muted-2); font-family: var(--font-mono); letter-spacing: 0.04em; }
-  .hero-badge .b { font-size: 14px; font-weight: 600; }
-  .hero-glow { position: absolute; top: -60px; right: -50px; width: 340px; height: 340px; background: radial-gradient(circle, rgba(232,179,64,0.14), transparent 68%); filter: blur(10px); z-index: -1; pointer-events: none; animation: glowDrift 9s ease-in-out infinite; }
-
   /* ── Stack strip ──────────────────────────────────────── */
   .strip { padding: 16px 0; border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
   .strip-inner { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
@@ -161,9 +136,7 @@
   .mm-links a:active { color: var(--gold); }
 
   @media (max-width: 900px) {
-    .hero { min-height: 0; padding: 96px 0 44px; }
-    .hero-grid, .story-intro, .focus { grid-template-columns: 1fr; }
-    .hero-photo { justify-self: start; margin-top: 10px; }
+    .story-intro, .focus { grid-template-columns: 1fr; }
     .work-grid { grid-template-columns: 1fr; }
     .work-card.wide { display: flex; }
     .work-card.wide .work-thumb { height: 220px; border-right: 0; border-bottom: 1px solid var(--border); }
@@ -172,7 +145,6 @@
     .focus-items { padding: 0; }
     .focus-count, .focus-bar { display: none; }
     .focus-item { min-height: 0; padding: 30px 0 30px 20px; }
-    .hero h1 { white-space: normal; font-size: clamp(36px, 9vw, 48px); }
     .story-intro { min-height: 0; gap: 34px; }
     .about-photo { max-width: 300px; }
     .story-big, .split { min-height: 0; padding: 56px 0 8px; }
@@ -182,11 +154,11 @@
     .nav-resume { display: none; }
   }
   @media (max-width: 520px) {
-    .hero-photo .frame { width: 100%; max-width: 320px; height: 380px; }
-    .hero-cta .btn, .contact-cta .btn { flex: 1; justify-content: center; }
+    .contact-cta .btn { flex: 1; justify-content: center; }
     .focus-item p { font-size: 17px; }
   }
 </style>
+<link rel="stylesheet" href="hero.css">
 </head>
 <body>
 
@@ -206,9 +178,9 @@
     </nav>
     <div class="nav-cta">
       <a class="nav-resume" href="assets/Resume_Anugrah-Putra.pdf" download="Resume_Anugrah-Putra.pdf">Resume</a>
-      <a class="btn btn-gold btn-sm" href="https://wa.me/6282135222635?text=Halo%20Rama%2C%20saya%20mau%20ngobrol%20soal%20usaha%20saya." target="_blank" rel="noopener">
-        <svg width="16" height="16"><use href="#i-wa"/></svg>
-        WhatsApp
+      <a class="act solid small" data-wa href="https://wa.me/6282135222635?text=Halo%20Rama%2C%20saya%20mau%20tanya%20soal%20absensi%20karyawan." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg>
+        <span>WhatsApp</span>
       </a>
     </div>
     <button class="nav-burger" id="burger" aria-label="Menu">
@@ -235,31 +207,30 @@
 
 <!-- ── HERO ─────────────────────────────────────────────── -->
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow reveal">Solo, Indonesia &middot; Open for projects</p>
-      <h1 class="reveal" style="transition-delay:.05s">I help service businesses<br><span class="gold">automate bookings</span>.</h1>
-      <p class="hero-sub reveal" style="transition-delay:.1s">Still confirming every booking by hand on WhatsApp? <span>That part can run itself.</span></p>
-      <div class="hero-cta reveal" style="transition-delay:.15s">
-        <a class="btn btn-gold" href="https://wa.me/6282135222635?text=Halo%20Rama%2C%20saya%20mau%20ngobrol%20soal%20usaha%20saya." target="_blank" rel="noopener">
-          <svg><use href="#i-wa"/></svg>
-          Chat on WhatsApp
-        </a>
-        <a class="btn btn-ghost" href="#work">See my work</a>
-      </div>
-    </div>
-    <div class="hero-photo reveal" style="transition-delay:.15s">
-      <div class="hero-glow"></div>
-      <div class="frame">
-        <img src="assets/rama_profile.jpg" alt="Rama Pudjiantoro">
-      </div>
-      <div class="hero-badge">
-        <span class="pulse"></span>
-        <div>
-          <div class="t">I USE WHAT I BUILD</div>
-          <div class="b">My guest house runs on it</div>
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>I make staff attendance easy.</h1>
+        <div class="subs">
+          <p>Still adding up attendance by hand before payday?</p>
+          <p>Staff clock in, the recap is already done.</p>
+        </div>
+        <div class="hero-cta">
+          <a class="act solid" data-wa href="https://wa.me/6282135222635?text=Halo%20Rama%2C%20saya%20mau%20tanya%20soal%20absensi%20karyawan." target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg>
+            <span>Chat on WhatsApp</span>
+          </a>
+          <a class="act" href="#work">See my work</a>
         </div>
       </div>
+      <figure class="recap">
+        <table>
+          <thead><tr><th class="who" scope="col"><span class="sr">Name</span></th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col" class="wkend">Sat</th><th scope="col" class="wkend">Sun</th></tr></thead>
+          <tbody id="recapBody"></tbody>
+        </table>
+        <figcaption>Sample weekly recap</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -528,6 +499,7 @@
 
 <script src="image-slot.js"></script>
 <script src="site.js"></script>
+<script src="hero.js"></script>
 <script>
   // Mobile menu
   const mm = document.getElementById('mobileMenu');
