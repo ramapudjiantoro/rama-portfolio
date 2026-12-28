@@ -18,9 +18,9 @@
     addEventListener('resize', function () { if (innerWidth > 820 && menu.classList.contains('open')) toggle(false); });
   }
 
-  // Reveal once, when the block scrolls into view. Without IntersectionObserver everything stays visible.
+  // Reveal once, when the block scrolls into view. Without IntersectionObserver, or with reduced motion, everything stays visible.
   var blocks = document.querySelectorAll('.reveal');
-  if (blocks.length && 'IntersectionObserver' in window) {
+  if (blocks.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     root.classList.add('anim');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {

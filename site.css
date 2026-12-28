@@ -200,6 +200,7 @@ html.anim .reveal.in { opacity: 1; transform: none; transition: opacity .32s eas
   .foot { padding-bottom: 60px; }
 }
 @media (max-width: 520px) {
+  :root { --t1: clamp(34px, 11vw, 46px); }
   .nav .act { width: 44px; padding: 0; }
   .nav .act span { position: absolute; clip-path: inset(50%); }
   .job .view { aspect-ratio: 4 / 3; }
