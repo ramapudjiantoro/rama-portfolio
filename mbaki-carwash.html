@@ -3,176 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#E8B340">
 <title>Mbaki Carwash — Case Study · Rama Pudjiantoro</title>
-<meta name="description" content="An n8n automation that runs customer follow-ups, tracking, and notifications on autopilot for a carwash.">
+<meta name="description" content="Daily carwash finances recorded through a Google Form, then turned into reports on Telegram with n8n.">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192x192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script src="lang.js"></script>
 </head>
 <body>
 
-<!-- NAV -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.004c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zM12.04 20.15h-.003a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a href="index.html" class="nav-logo">Rama <b>Pudjiantoro</b></a>
+    <a href="index.html" class="nav-logo">Rama Pudjiantoro</a>
     <nav class="nav-links">
       <a href="index.html#work">Work</a>
       <a href="index.html#services">Services</a>
       <a href="index.html#about">About</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-gold btn-sm" href="https://wa.me/6282135222635" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.004c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zM12.04 20.15h-.003a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
-        WhatsApp
+      <a class="nav-resume" href="assets/Resume_Anugrah-Putra.pdf" download="Resume_Anugrah-Putra.pdf">Resume</a>
+      <a class="act solid small" data-wa href="https://wa.me/6282135222635?text=Halo%20Rama%2C%20saya%20mau%20ngobrol%20soal%20usaha%20saya." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg>
+        <span>WhatsApp</span>
       </a>
     </div>
+    <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
+    </button>
   </div>
 </header>
 
-<!-- HERO -->
-<section class="cs-hero">
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-top">
+    <span class="nav-logo">Rama Pudjiantoro</span>
+    <button class="nav-burger" id="burgerClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="26" height="26" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <nav class="mm-links">
+    <a class="big" href="index.html#work">Work</a>
+    <a class="big" href="index.html#services">Services</a>
+    <a class="big" href="index.html#about">About</a>
+    <a class="big" href="#contact">Contact</a>
+    <a class="big" href="assets/Resume_Anugrah-Putra.pdf" download="Resume_Anugrah-Putra.pdf">Resume</a>
+  </nav>
+</div>
+
+<main>
+<section class="case-top gold">
   <div class="wrap">
-    <a href="index.html#work" class="cs-back reveal">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-      All work
-    </a>
-    <div class="cs-meta reveal" style="transition-delay:.04s">
-      <span class="pill gold"><span class="dot"></span>Automated</span>
-      <span class="cat">Workflow automation &middot; n8n &middot; Customer retention</span>
-    </div>
-    <h1 class="reveal" style="transition-delay:.08s">Follow-ups that run themselves.</h1>
-    <p class="cs-lede reveal" style="transition-delay:.12s">Mbaki Carwash followed up with customers by hand, so it mostly didn't happen. Now an n8n workflow does it for them.</p>
-    <div class="cs-tags reveal" style="transition-delay:.16s">
-      <span class="tag">n8n</span>
-      <span class="tag">WhatsApp API</span>
-      <span class="tag">Customer tracking</span>
-      <span class="tag">Notifications</span>
-      <span class="tag">AI integration</span>
-    </div>
+    <a class="back" href="index.html#work"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span>All work</span></a>
+    <h1>Daily finances, neatly recorded.</h1>
+    <p class="mid">Mbaki Carwash used to keep its records on paper. Now staff fill in a form, and the report arrives on Telegram.</p>
   </div>
 </section>
 
-<!-- SCREENSHOT -->
-<section class="cs-section tight" style="padding-top:0">
+<div class="case-body">
   <div class="wrap">
-    <div class="cs-shot reveal">
-      <image-slot id="cs-mbaki-hero" placeholder="Drop the n8n workflow screenshot (16:9)" fit="cover"></image-slot>
-      <p class="cap">// The automation workflow — tracking, follow-up sequences &amp; notifications</p>
-    </div>
-  </div>
-</section>
+    <figure>
+      <div class="view"><img class="fill wide-shot" src="assets/mbaki-n8n.webp" width="1200" height="675" alt="An n8n workflow that reads Google Sheets and sends a report to Telegram"></div>
+      <figcaption>One of the workflows in n8n.</figcaption>
+    </figure>
 
-<!-- SNAPSHOT -->
-<section class="cs-section tight">
-  <div class="wrap">
-    <div class="cs-snapshot reveal">
-      <div class="cell"><div class="k">Client</div><div class="v">Mbaki<br>Carwash</div></div>
-      <div class="cell"><div class="k">Role</div><div class="v">Automation<br>design &amp; build</div></div>
-      <div class="cell"><div class="k">Stack</div><div class="v">n8n + AI<br>integrations</div></div>
-      <div class="cell"><div class="k">Result</div><div class="v gold">Zero manual<br>follow-ups</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- NARRATIVE -->
-<section class="cs-section">
-  <div class="wrap cs-body">
-
-    <div class="cs-block reveal">
-      <div class="num">01 / THE PROBLEM</div>
-      <h2>Nobody had time to follow up.</h2>
-      <ul class="cs-list">
-        <li><strong>All manual,</strong> so it got skipped on busy days.</li>
-        <li><strong>No record</strong> of who came in, or when.</li>
-        <li><strong>No reminder</strong> when someone was due for another wash.</li>
-      </ul>
-    </div>
-
-    <div class="cs-block reveal">
-      <div class="num">02 / WHAT I BUILT</div>
-      <h2>A workflow that remembers for them.</h2>
-      <ul class="cs-list">
-        <li><strong>Customer tracking:</strong> who visited and when.</li>
-        <li><strong>Automatic follow-ups,</strong> sent at the right interval.</li>
-        <li><strong>Notifications</strong> when the team needs to know something.</li>
-        <li><strong>AI-assisted messages</strong> that don't read like a template.</li>
-      </ul>
-    </div>
-
-    <div class="cs-block reveal">
-      <div class="num">03 / THE RESULT</div>
-      <h2>Follow-ups run on their own.</h2>
-      <p><strong>No manual follow-up work left.</strong> Customers get a message when they're due, even on the busiest days.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- NEXT -->
-<section class="cs-section tight">
-  <div class="wrap">
-    <a class="card cs-next reveal" href="omah-kebon.html">
+    <section class="part grid">
+      <h2>The problem</h2>
       <div>
-        <div class="l">Next case study</div>
-        <h3>Omah Kebon — Staff attendance app</h3>
+        <p class="mid">Everything was on paper.</p>
+        <ul>
+          <li>Notes were only handed in at closing time.</li>
+          <li>They got lost or miswritten easily.</li>
+          <li>Nobody could clearly trace the cash.</li>
+        </ul>
       </div>
-      <span class="work-link">Read
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </span>
+    </section>
+
+    <section class="part grid">
+      <h2>What I built</h2>
+      <div>
+        <p class="mid">Fill in a form, get a report.</p>
+        <ul>
+          <li><strong>Google Form.</strong> Staff enter the data from a phone.</li>
+          <li><strong>Google Sheets.</strong> Everything is stored in one place.</li>
+          <li><strong>n8n.</strong> Turns it into daily, weekly, and monthly reports.</li>
+          <li><strong>Telegram.</strong> Where the reports arrive.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="part grid">
+      <h2>The test result</h2>
+      <div>
+        <p class="mid">Cash discrepancies can be found within a day. It used to take up to a month.</p>
+        <div class="bars">
+          <div>By hand: 236.86 min/month<i></i></div>
+          <div class="is">With the form: 76.15 min/month<i></i></div>
+        </div>
+        <p class="note">Time spent recording and recapping, down 67.85%. Tested August 2026.</p>
+      </div>
+    </section>
+
+    <a class="next" href="ndalem-pleret.html">
+      <h3><strong>Ndalem Pleret.</strong> Guests book and pay on their own. No OTA commission.</h3>
+      <span class="more"><span>Next story</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
     </a>
   </div>
-</section>
+</div>
+</main>
 
-<!-- CTA -->
-<section class="section contact" id="contact">
-  <div class="wrap contact-inner">
-    <p class="eyebrow no-rule reveal" style="justify-content:center">Let's build</p>
-    <h2 class="reveal" style="transition-delay:.05s">What could you stop doing by hand?</h2>
-    <p class="reveal" style="transition-delay:.1s">If there's a task you repeat every day or every week, there's a good chance it can run itself. Let's find it and automate it.</p>
-    <div class="contact-cta reveal" style="transition-delay:.15s">
-      <a class="btn btn-gold" href="https://wa.me/6282135222635" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.004c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zM12.04 20.15h-.003a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
-        Chat on WhatsApp
+<section class="band gold contact" id="contact">
+  <div class="wrap">
+    <h2 class="big">What are you still writing down by hand?</h2>
+    <p class="mid">Tell me. There's a good chance it can run on its own.</p>
+    <div class="acts">
+      <a class="act solid" data-wa href="https://wa.me/6282135222635?text=Halo%20Rama%2C%20saya%20mau%20ngobrol%20soal%20usaha%20saya." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg>
+        <span>Chat on WhatsApp</span>
       </a>
-      <a class="btn btn-ghost" href="mailto:anugrahpudjiantoro@gmail.com">anugrahpudjiantoro@gmail.com</a>
+      <a class="act" href="mailto:anugrahpudjiantoro@gmail.com">Send an email</a>
     </div>
+    <footer class="foot">
+      <span>&copy; 2026 Anugrah Putra Pertama Pudjiantoro. Solo, Indonesia.</span>
+      <a href="assets/Resume_Anugrah-Putra.pdf" download="Resume_Anugrah-Putra.pdf">Resume</a>
+      <a href="mailto:anugrahpudjiantoro@gmail.com">anugrahpudjiantoro@gmail.com</a>
+    </footer>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-name">Rama <span style="color:var(--gold)">Pudjiantoro</span></div>
-        <p class="footer-tag">Websites, automation &amp; AI systems for service businesses. Built and run from Solo, Indonesia.</p>
-      </div>
-      <div class="footer-links">
-        <div class="footer-col">
-          <h5>Site</h5>
-          <a href="index.html#work">Work</a>
-          <a href="index.html#services">Services</a>
-          <a href="index.html#about">About</a>
-        </div>
-        <div class="footer-col">
-          <h5>Contact</h5>
-          <a href="https://wa.me/6282135222635" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="mailto:anugrahpudjiantoro@gmail.com">Email</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-base">
-      <span>&copy; 2026 Anugrah Putra Pertama Pudjiantoro (Rama Pudjiantoro). All rights reserved.</span>
-      <span>Built with intent &middot; ramapudjiantoro.site</span>
-    </div>
-  </div>
-</footer>
-
-<script src="image-slot.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

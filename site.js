@@ -1,50 +1,44 @@
-/* Shared behaviour: nav scroll state + robust reveal-on-scroll.
-   Content is visible by default; this only ADDS entrance animation. */
+/* Shared behaviour: phone menu, staggered reveal, WhatsApp click feedback. */
 (function () {
-  // Scroll progress bar
-  var bar = document.createElement('div');
-  bar.className = 'scroll-progress';
-  document.body.appendChild(bar);
-  var updateBar = function () {
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
-  };
-  updateBar();
-  window.addEventListener('scroll', updateBar, { passive: true });
-  window.addEventListener('resize', updateBar);
+  var root = document.documentElement;
 
-  // Nav scroll state
-  var nav = document.getElementById('nav');
-  if (nav) {
-    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 24); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+  // Phone menu
+  var menu = document.getElementById('mobileMenu'), burger = document.getElementById('burger'), close = document.getElementById('burgerClose');
+  if (menu && burger) {
+    var toggle = function (open) {
+      menu.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+      (open ? close : burger).focus({ preventScroll: true });
+    };
+    burger.addEventListener('click', function () { toggle(true); });
+    close.addEventListener('click', function () { toggle(false); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('.mm-links a')) toggle(false); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) toggle(false); });
+    addEventListener('resize', function () { if (innerWidth > 820 && menu.classList.contains('open')) toggle(false); });
   }
 
-  // Entrance animations only when JS runs
-  document.documentElement.classList.add('anim');
+  // Reveal once, when the block scrolls into view. Without IntersectionObserver everything stays visible.
+  var blocks = document.querySelectorAll('.reveal');
+  if (blocks.length && 'IntersectionObserver' in window) {
+    root.classList.add('anim');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    blocks.forEach(function (b) { io.observe(b); });
+  }
 
-  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  var show = function (el) { el.classList.add('in'); };
-  var inView = function (el) {
-    var r = el.getBoundingClientRect();
-    return r.top < (window.innerHeight || 800) - 30 && r.bottom > 0;
-  };
-
-  var io;
-  try {
-    io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } catch (_) { reveals.forEach(show); }
-
-  var sweep = function () {
-    reveals.forEach(function (el) { if (!el.classList.contains('in') && inView(el)) show(el); });
-  };
-  requestAnimationFrame(function () { sweep(); requestAnimationFrame(sweep); });
-  window.addEventListener('scroll', sweep, { passive: true });
-  window.addEventListener('load', sweep);
-  // Safety: never leave content hidden
-  setTimeout(function () { reveals.forEach(show); }, 1500);
+  // Confirm the click while WhatsApp opens
+  document.querySelectorAll('[data-wa]').forEach(function (a) {
+    var t = a.querySelector('span'), timer;
+    a.addEventListener('click', function () {
+      if (timer) return;
+      var was = t.textContent;
+      a.style.minWidth = a.getBoundingClientRect().width + 'px';
+      t.textContent = root.lang === 'id' ? 'Membuka…' : 'Opening…';
+      timer = setTimeout(function () { t.textContent = was; a.style.minWidth = ''; timer = 0; }, 1600);
+    });
+  });
 })();

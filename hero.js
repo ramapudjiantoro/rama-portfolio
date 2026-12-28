@@ -46,18 +46,6 @@
   var label = function () { cells.forEach(function (c) { c.td.textContent = short(c.v); }); };
   label();
 
-  // Buttons: confirm the click while WhatsApp opens
-  document.querySelectorAll('[data-wa]').forEach(function (a) {
-    var t = a.querySelector('span'), timer;
-    a.addEventListener('click', function () {
-      if (timer) return;
-      var was = t.textContent;
-      a.style.minWidth = a.getBoundingClientRect().width + 'px';
-      t.textContent = isID() ? 'Membuka…' : 'Opening…';
-      timer = setTimeout(function () { t.textContent = was; a.style.minWidth = ''; timer = 0; }, 1600);
-    });
-  });
-
   /* ── WebGL ── */
   var stage = hero.querySelector('.stage'), canvas = hero.querySelector('canvas'), copy = hero.querySelector('.hero-copy');
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
