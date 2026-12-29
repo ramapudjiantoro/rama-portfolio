@@ -124,16 +124,18 @@
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(U.res, W, H); gl.uniform1f(U.px, 1 / dpr);
     var wide = W > 900;
-    // Free area for the messages: right of the text on desktop, under it on phones
+    // Free area for the messages: right of the text on desktop, above it on phones
     var box = body.closest('.recap').getBoundingClientRect();
-    var L = box.left - s.left, R = box.right - s.left, T = wide ? 88 : t.bottom - s.top + 10, B = H - (wide ? 24 : 20);
+    var L = box.left - s.left, R = box.right - s.left, T = wide ? 88 : parseFloat(getComputedStyle(stage).paddingTop), B = wide ? H - 24 : t.top - s.top;
     // On-time cards lie at the bottom of the pile, so the ones that cause the work stay readable
     cards = cells.filter(function (c) { return c.td.offsetWidth; })
       .sort(function (a, b) { return (b.bar[1] === 'here') - (a.bar[1] === 'here') || a.bar[6] - b.bar[6]; });
-    big = wide ? 23 : 17;
-    tall = wide ? 72 : 46;
-    var spare = Math.max(0, B - T - (wide ? 590 : 430)) / 2;   // tall screens: keep the pile tight
-    T += tall * .7 + (wide ? spare : 0); B -= tall * .7 + (wide ? spare : spare * 2);
+    // Cards follow the room: smaller on short phones so the words stay readable, larger on tablets
+    var fit = W > 520 ? 1.35 : Math.min(1, Math.max(.8, (B - T) / 390));
+    big = wide ? 23 : 17 * fit;
+    tall = wide ? 72 : 46 * fit;
+    var spare = Math.max(0, B - T - (wide ? 590 : W > 520 ? 540 : 450)) / 2;   // tall screens: keep the pile tight
+    T += tall * .7 + spare; B -= tall * .7 + spare;
     cards.forEach(function (c, i) {
       var r = c.td.getBoundingClientRect(), look = getComputedStyle(c.td);
       c.x1 = r.left - s.left + r.width / 2; c.y1 = r.top - s.top + r.height / 2; c.w1 = r.width; c.h1 = r.height;
@@ -199,8 +201,8 @@
   var mode = function () {
     var on = !calm.matches && !lost && innerHeight >= 540;
     hero.classList.toggle('live', on);
-    // The table must fit under the text without being cut
-    var room = stage.getBoundingClientRect().bottom - body.getBoundingClientRect().bottom;
+    // Table and text must both fit without being cut
+    var room = stage.getBoundingClientRect().bottom - Math.max(body.getBoundingClientRect().bottom, copy.getBoundingClientRect().bottom);
     if (on && room < 16) { on = false; hero.classList.remove('live'); }
     if (on) { layout(); now = goal(); kick(); }
   };

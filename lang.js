@@ -29,7 +29,6 @@
     'Still adding up attendance by hand before payday?': 'Masih rekap absen manual tiap mau gajian?',
     'Staff clock in, the recap is already done.': 'Karyawan absen, rekapnya langsung jadi.',
     'See my work': 'Lihat proyek saya',
-    'Sample weekly schedule': 'Contoh jadwal seminggu',
     'Name': 'Nama',
     'Mon': 'Sen', 'Tue': 'Sel', 'Wed': 'Rab', 'Thu': 'Kam', 'Fri': 'Jum',
 
@@ -63,7 +62,7 @@
 
     /* ── Home: about and contact ── */
     "Hello, I'm <em>Rama.</em>": 'Halo, saya <em>Rama.</em>',
-    'I also run two family businesses, so I know what makes small businesses sick, inside and out.': 'Saya menyambi sebagai business owner 2 bisnis keluarga, paham luar-dalam soal penyakit UMKM.',
+    'I\'m an AI solopreneur who also runs two family businesses, so I know what makes small businesses sick, inside and out.': 'Saya seorang solopreneur di bidang AI yang menyambi sebagai business owner 2 bisnis keluarga, paham luar-dalam soal penyakit UMKM.',
     'I mostly build with n8n and Claude. Client work goes through my studio, Ndalem AI Tech.': 'Saya paling sering pakai n8n dan Claude. Proyek klien saya kerjakan lewat studio saya, Ndalem AI Tech.',
     'Visit Ndalem AI Tech': 'Kunjungi Ndalem AI Tech',
     "What's eating most of your time?": 'Apa yang paling menyita waktumu?',

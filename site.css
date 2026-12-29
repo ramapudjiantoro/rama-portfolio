@@ -295,9 +295,9 @@ html.anim .svc.pin .item { --go: 44px; opacity: calc(.12 + var(--p, 0) * .88); }
   .contact .extra { margin-bottom: 24px; }
   .contact { padding-bottom: 24px; }
 
-  /* Buttons share one width and height */
-  .acts { gap: 10px; }
-  .acts .act, .story .act { width: 100%; min-height: 52px; }
+  /* Buttons as wide as their words */
+  .acts { gap: 8px; }
+  .acts .act, .story .act { min-height: 44px; padding: 0 14px; }
   .foot { flex-direction: column; gap: 4px; margin-top: 56px; padding-top: 20px; }
 
   .case-top { padding: 72px 0 36px; }
