@@ -47,6 +47,10 @@
     'Sign language hand poses, turned into text and speech.': 'Pose tangan bahasa isyarat jadi teks dan suara.',
     'Try the app': 'Coba aplikasinya',
 
+    /* ── Home: sliding strip ── */
+    'Not feeling well': 'Nggak enak badan', 'On time': 'Tepat waktu', '15 minutes late': 'Telat 15 menit', 'Concert': 'Ngonser', 'Day off': 'Libur', 'Family event': 'Acara keluarga',
+    'Overtime': 'Lembur', "Cousin's wedding": 'Saudara nikahan', 'Visiting home': 'Pulang kampung', 'Annual leave': 'Cuti', '5 minutes late': 'Telat 5 menit',
+
     /* ── Home: services ── */
     'Three things I can <em>take off your plate.</em>': 'Tiga hal yang bisa saya <em>ambil alih.</em>',
     'Attendance': 'Absensi',

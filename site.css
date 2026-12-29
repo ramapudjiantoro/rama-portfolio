@@ -44,7 +44,7 @@ img { display: block; max-width: 100%; height: auto; }
 .band .big { --gap: clamp(36px, 4.5vw, 64px); margin-bottom: var(--gap); }
 .band + .band { border-top: 1px solid var(--line); }
 /* Size-adjust makes the serif as tall as Montserrat without adding a fourth type size */
-em { font-family: var(--serif); font-style: italic; font-weight: 500; font-size-adjust: .52; letter-spacing: -.02em; color: var(--gold); }
+em { font-family: var(--serif); font-style: italic; font-weight: 700; font-size-adjust: .52; letter-spacing: -.02em; color: var(--gold); }
 
 /* ── Nav ── */
 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -178,27 +178,60 @@ em { font-family: var(--serif); font-style: italic; font-weight: 500; font-size-
 .lang-switch button[aria-pressed="true"] { background: var(--surface-2); color: var(--gold); }
 .lang-switch.floating { display: none; }
 
+/* ── Strip of schedule bars that slides sideways with the scroll ── */
+.strip { overflow: hidden; padding: 72px 0 88px; }
+.strip .row { display: flex; gap: 16px; width: max-content; margin-bottom: 16px; }
+.strip span { flex: none; padding: 18px 30px; border-radius: 14px; background: var(--gold); color: var(--ink); font: 650 var(--t2)/1.2 var(--sans); white-space: nowrap; }
+.strip .red { background: #EF6A60; }
+.strip .green { background: #1D4A34; color: #9BE5C0; }
+.strip .mint { background: #4CC38A; }
+.strip .off { background: #3A3A40; color: #B9B9C0; }
+
 /* ── Motion that follows the scroll ──
-   site.js sets --p (0 to 1, how far a block has arrived) and --q (-1 to 1, where a picture is on screen).
-   Cards arrive tilted and straighten out, like the messages in the hero. Headlines light up from left to right.
+   site.js sets, per block: --p (0 to 1, how far it has arrived), --q (-1 to 1, where it is on screen), --v (scroll speed, -1 to 1).
+   Everything arrives messy and straightens out, like the cards in the hero.
    `html.anim` is only there when JavaScript runs and reduced motion is off. */
+/* Not inherited: a change restyles only the element itself, which keeps slow phones smooth */
+@property --v { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --q { syntax: '<number>'; inherits: true; initial-value: 0; }
+.bar { position: fixed; top: 67px; left: 0; right: 0; z-index: 101; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 html.anim .band { overflow-x: clip; }
 html.anim .rise {
-  opacity: min(1, var(--p, 0) * 2);
-  translate: 0 calc((1 - var(--p, 0)) * var(--go, 110px));
+  opacity: min(1, var(--p, 0) * 2.2);
+  translate: calc((1 - var(--p, 0)) * var(--dx, 0px)) calc((1 - var(--p, 0)) * var(--go, 170px));
   rotate: calc((1 - var(--p, 0)) * var(--tilt, 0deg));
 }
-html.anim .item { --go: 56px; }
-html.anim .sweep {
-  padding-bottom: .2em; margin-bottom: calc(var(--gap, 0px) - .2em);
-  -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--p, 0) * 125% - 25%), rgba(0, 0, 0, .14) calc(var(--p, 0) * 125%));
-  mask-image: linear-gradient(100deg, #000 calc(var(--p, 0) * 125% - 25%), rgba(0, 0, 0, .14) calc(var(--p, 0) * 125%));
-}
+html.anim .job { transform: perspective(1300px) rotateX(calc((1 - var(--p, 0)) * 32deg)) skewY(calc(var(--v, 0) * 2.2deg)); }
+html.anim .thumb .fill { scale: calc(1.5 - var(--p, 0) * .5); }
+/* Card text follows its card, line by line */
+html.anim .job .info > * { --l: clamp(0, var(--p, 0) * 3 - 1.4 - var(--i, 0) * .2, 1); opacity: var(--l); translate: 0 calc((1 - var(--l)) * 34px); }
+.info > :nth-child(2) { --i: 1; } .info > :nth-child(3) { --i: 2; } .info > :nth-child(4) { --i: 3; }
 html.anim .half .fill { object-position: 50% calc(50% + var(--q, 0) * 50%); }
 html.anim .half .fill.zoom { object-position: 50% calc(50% + var(--q, 0) * 10%); }
-html.anim .phones img { translate: 0 calc(var(--q, 0) * 30px); }
-html.anim .phones img:nth-child(even) { translate: 0 calc(var(--q, 0) * -30px); }
-html.anim .about .photo img { clip-path: inset(calc((1 - var(--p, 0)) * 45%) round 12px); scale: calc(1.12 - var(--p, 0) * .12); }
+html.anim .phones img { translate: 0 calc(var(--q, 0) * 70px); }
+html.anim .phones img:nth-child(even) { translate: 0 calc(var(--q, 0) * -70px); }
+html.anim .view.phones img { translate: 0 calc(var(--q, 0) * 34px); }
+html.anim .view.phones img:nth-child(even) { translate: 0 calc(var(--q, 0) * -30px); }
+html.anim .about .photo img { clip-path: inset(calc((1 - var(--p, 0)) * 48%) round 12px); scale: calc(1.4 - var(--p, 0) * .4); }
+html.anim .strip .tilt { rotate: calc(-2.5deg + var(--v, 0) * -1.5deg); margin-inline: -4vw; }
+html.anim .strip .row { transform: translateX(calc(-24% + var(--q, 0) * 20%)) skewX(calc(var(--v, 0) * -16deg)); }
+html.anim .strip .row + .row { transform: translateX(calc(-26% - var(--q, 0) * 20%)) skewX(calc(var(--v, 0) * -16deg)); }
+
+/* Words, split by site.js: --i is the word's number, --n how many there are */
+html.anim .words .w {
+  --l: clamp(0, var(--p, 0) * (1 + var(--n) * .3) - var(--i) * .3, 1);
+  display: inline-block; opacity: calc(.1 + var(--l) * .9);
+}
+html.anim .big.words .w { opacity: var(--l); transform-origin: 0 100%; transform: translateY(calc((1 - var(--l)) * 1.2em)) rotate(calc((1 - var(--l)) * 14deg)); }
+html.anim .contact .big.words { transform-origin: 0 100%; scale: calc(2.4 - var(--p, 0) * 1.4); }
+html.anim h1 .w { display: inline-block; transform-origin: 0 100%; animation: word .9s var(--ease) backwards; animation-delay: calc(.1s + var(--i) * .11s); }
+@keyframes word { from { opacity: 0; transform: translateY(1.2em) rotate(14deg); } }
+
+/* Services: the section holds still while its three items arrive one by one */
+html.anim .svc.pin { height: 300vh; height: 300svh; padding: 0; }
+html.anim .svc.pin .wrap { position: sticky; top: 68px; height: calc(100vh - 68px); height: calc(100svh - 68px); align-content: center; }
+html.anim .svc .item { --go: 120px; }
+html.anim .svc.pin .item { --go: 44px; opacity: calc(.12 + var(--p, 0) * .88); }
 
 @media (max-width: 900px) {
   .job.wide { flex-direction: column; }
@@ -225,7 +258,7 @@ html.anim .about .photo img { clip-path: inset(calc((1 - var(--p, 0)) * 45%) rou
   .foot { padding-bottom: 60px; }
 }
 @media (max-width: 520px) {
-  :root { --t1: clamp(29px, 9.3vw, 42px); }
+  :root { --t1: clamp(27px, 8.6vw, 40px); }
   .nav .act { width: 44px; padding: 0; }
   .nav .act span { position: absolute; clip-path: inset(50%); }
   .job.half .thumb { height: auto; aspect-ratio: 2 / 1; }

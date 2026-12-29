@@ -30,7 +30,7 @@
 .recap:has(tbody:empty) { display: none; }
 
 /* ── Live mode: JS + WebGL running, motion allowed ── */
-.hero.live { height: 250vh; height: 250svh; }
+.hero.live { height: 320vh; height: 320svh; }
 .live .stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .live .stage canvas { display: block; }
 .live .recap td { background: none; color: transparent; }
@@ -52,6 +52,7 @@
   .recap { margin-top: 20px; }
   .recap table { border-spacing: 4px 6px; }
   .recap td { height: 32px; padding: 0 6px; border-radius: 8px; }
+  .recap td.one { padding: 0 4px; }
   .recap .roomy { display: none; }
   .recap .tight { display: inline; }
   .recap tbody th, .recap .who { width: 60px; }
@@ -63,3 +64,4 @@
 }
 @media (min-width: 600px) and (max-width: 900px) { .recap td { height: 48px; } }
 @media (min-width: 600px) and (max-width: 900px) { .live .stage { align-items: center; } }
+@media (max-width: 340px) { .recap td { padding: 0 3px; letter-spacing: -.05em; } }
