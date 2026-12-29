@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Arial, sans-serif">
+<rect width="1200" height="675" fill="#10161B"/>
+<g transform="translate(285 40) scale(.54)" fill="none" stroke="#2DD4BF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M129 703L80 507 169 296 310 202 437 208M129 703L481 269 718 181 870 140 1005 117M481 269L544 396 797 277 967 214 1120 172M544 396L560 539 626 477 459 517 332 555M560 539L539 680 558 603 417 611 307 626M129 703L539 680"/>
+<g fill="#FAFAF9" stroke="none"><circle cx="129" cy="703" r="17"/><circle cx="80" cy="507" r="14"/><circle cx="169" cy="296" r="14"/><circle cx="310" cy="202" r="14"/><circle cx="437" cy="208" r="17"/><circle cx="481" cy="269" r="14"/><circle cx="718" cy="181" r="14"/><circle cx="870" cy="140" r="14"/><circle cx="1005" cy="117" r="17"/><circle cx="544" cy="396" r="14"/><circle cx="797" cy="277" r="14"/><circle cx="967" cy="214" r="14"/><circle cx="1120" cy="172" r="17"/><circle cx="560" cy="539" r="14"/><circle cx="626" cy="477" r="14"/><circle cx="459" cy="517" r="14"/><circle cx="332" cy="555" r="17"/><circle cx="539" cy="680" r="14"/><circle cx="558" cy="603" r="14"/><circle cx="417" cy="611" r="14"/><circle cx="307" cy="626" r="17"/></g></g>
+<rect y="535" width="1200" height="140" fill="#181F26"/>
+<text x="592" y="634" fill="#FAFAF9" font-size="84" font-weight="700" text-anchor="middle">H</text><rect x="634" y="567" width="8" height="74" fill="#2DD4BF"/>
+</svg>

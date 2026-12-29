@@ -1,5 +1,5 @@
 /* Homepage hero. Plain WebGL, no library.
-   Every table cell gets one card. Scrolling moves the cards from a messy pile into their cells.
+   Every bar in the week gets one card. Scrolling moves the cards from a messy pile into the week.
    Without WebGL, on very short screens, or with reduced motion, the finished table is shown instead. */
 (function () {
   var hero = document.querySelector('.hero');
@@ -8,28 +8,26 @@
   var root = document.documentElement;
   var isID = function () { return root.lang === 'id'; };
 
-  // Sample week. Plain number = clock-in time; o = overtime hours, l = leave, x = day off. Names are made up.
+  // Sample week, names are made up. Every bar is one card in the pile.
+  // [days, colour, card text, bar text, short bar text, [x, y, tilt] in the pile]. Texts are [Indonesian, English].
+  var T_ = ['Tepat waktu', 'On time'], LATE = ['Telat 15\'', 'Late 15\''], LATE_ = ['Telat', 'Late'], OT = ['Lembur', 'Overtime'], OFF = ['Libur', 'Day off'];
   var WEEK = [
-    ['Budi', '07.48', '07.51', 'o2', '07.46', '07.50', 'x', '07.49'],
-    ['Sari', '07.52', '07.49', '07.53', 'l', '07.47', '07.51', 'x'],
-    ['Agus', '07.45', 'o3', '07.50', '07.52', '07.48', '07.46', 'x'],
-    ['Dewi', 'x', '07.50', '07.47', '07.49', 'o2', '07.53', '07.51'],
-    ['Joko', '07.51', '07.46', 'l', '07.48', '07.52', 'x', '07.47'],
-    ['Rina', '07.49', '07.53', '07.51', 'x', '07.45', 'o2', '07.50']
+    ['Sari', [2, 'leave', ['Nggak enak badan', 'Not feeling well'], ['Izin sakit', 'Sick leave'], ['Sakit', 'Sick'], [.2, .1, -.16]],
+             [3, 'here', T_, T_, T_, [.74, .04, .13]]],
+    ['Budi', [3, 'here', T_, T_, T_, [.03, .32, .24]],
+             [2, 'leave', ['Acara keluarga', 'Family event'], ['Acara keluarga', 'Family event'], ['Keluarga', 'Family'], [.74, .25, .14]]],
+    ['Joko', [2, 'here', T_, T_, T_, [.97, .43, -.3]],
+             [1, 'late', ['Telat 15 menit', '15 minutes late'], LATE, LATE_, [.36, .38, -.2]],
+             [2, 'extra-time', OT, OT, OT, [.88, .62, .16]]],
+    ['Dewi', [2, 'leave', ['Izin sakit', 'Sick leave'], ['Izin sakit', 'Sick leave'], ['Sakit', 'Sick'], [.1, .56, .15]],
+             [3, 'off', OFF, OFF, OFF, [.56, .53, -.32]]],
+    ['Agus', [3, 'leave', ['Saudara nikahan', 'Cousin\'s wedding'], ['Saudara nikahan', 'Cousin\'s wedding'], ['Nikahan', 'Wedding'], [.46, .74, -.09]],
+             [2, 'here', T_, T_, T_, [.04, .86, -.24]]],
+    ['Rina', [2, 'off', ['Pulang kampung', 'Visiting home'], ['Libur', 'Day off'], OFF, [.95, .84, .2]],
+             [1, 'late', ['Telat 10 menit', '10 minutes late'], ['Telat 10\'', 'Late 10\''], LATE_, [.3, .97, .15]],
+             [2, 'here', T_, T_, T_, [.72, .99, -.12]]]
   ];
-  var KIND = { o: 'ot', l: 'leave', x: 'off' };
-  var short = function (v) {
-    if (v[0] === 'o') return '+' + v[1] + (isID() ? 'j' : 'h');
-    if (v === 'l') return isID() ? 'Izin' : 'Leave';
-    if (v === 'x') return isID() ? 'Libur' : 'Off';
-    return v;
-  };
-  var long = function (v) {
-    if (v[0] === 'o') return isID() ? 'Lembur ' + v[1] + ' jam' : 'Overtime ' + v[1] + 'h';
-    if (v === 'l') return isID() ? 'Izin sakit' : 'Sick leave';
-    if (v === 'x') return isID() ? 'Libur' : 'Day off';
-    return (isID() ? 'Masuk ' : 'In ') + v;
-  };
+  var say = function (pair) { return pair[isID() ? 0 : 1]; };
 
   var cells = [];
   WEEK.forEach(function (row, r) {
@@ -37,13 +35,18 @@
     if (r > 4) tr.className = 'extra';
     var th = document.createElement('th');
     th.scope = 'row'; th.textContent = row[0]; tr.appendChild(th);
-    row.slice(1).forEach(function (v, c) {
+    row.slice(1).forEach(function (bar) {
       var td = tr.insertCell();
-      td.className = (KIND[v[0]] || '') + (c > 4 ? ' wkend' : '');
-      cells.push({ td: td, v: v, col: c });
+      td.colSpan = bar[0];
+      td.className = bar[1];
+      var a = td.appendChild(document.createElement('span')), b = td.appendChild(document.createElement('span'));
+      a.className = 'roomy'; b.className = 'tight';
+      cells.push({ td: td, a: a, b: b, bar: bar, row: r });
     });
   });
-  var label = function () { cells.forEach(function (c) { c.td.textContent = short(c.v); }); };
+  var label = function () {
+    cells.forEach(function (c) { c.a.textContent = say(c.bar[3]); c.b.textContent = say(c.bar[4]); });
+  };
   label();
 
   /* ── WebGL ── */
@@ -56,13 +59,13 @@
   var VS = 'attribute vec2 a;uniform vec2 res,pos,size;uniform float rot;varying vec2 p;' +
     'void main(){p=a*(size+4.);float c=cos(rot),s=sin(rot);vec2 q=pos+vec2(p.x*c-p.y*s,p.x*s+p.y*c);' +
     'gl_Position=vec4(q.x/res.x*2.-1.,1.-q.y/res.y*2.,0.,1.);}';
-  var FS = 'precision highp float;varying vec2 p;uniform vec2 size,slot,grid,cardAt,cellAt;uniform float rad,t,px;' +
+  var FS = 'precision highp float;varying vec2 p;uniform vec2 size,slot,grid,cardAt,cellAt;uniform float rad,t,px,left;' +
     'uniform vec3 fill,ink;uniform sampler2D tex;' +
-    'float word(vec2 at){vec2 q=p/slot+.5;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return 0.;return texture2D(tex,(at+q)/grid).a;}' +
+    'float word(vec2 at,float x){vec2 q=(p-vec2(x,0.))/slot+.5;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return 0.;return texture2D(tex,(at+q)/grid).a;}' +
     'void main(){vec2 d=abs(p)-size*.5+rad;float e=length(max(d,0.))+min(max(d.x,d.y),0.)-rad;' +
-    'float in_=clamp(.5-e/px,0.,1.);float edge=clamp(.5+(e+1.2)/px,0.,1.)*(1.-t)*.3;' +
-    'float w=max(word(cardAt)*(1.-smoothstep(.45,.75,t)),word(cellAt)*smoothstep(.7,1.,t));' +
-    'vec3 c=mix(mix(fill,vec3(.09,.075,.04),edge),ink,w);gl_FragColor=vec4(c*in_,in_);}';
+    'float in_=clamp(.5-e/px,0.,1.);' +
+    'float w=max(word(cardAt,0.)*(1.-smoothstep(.12,.36,t)),word(cellAt,left)*smoothstep(.36,.62,t));' +
+    'vec3 c=mix(fill,ink,w);gl_FragColor=vec4(c*in_,in_);}';
   var U = {}, tex;
   var setup = function () {
     var prog = gl.createProgram();
@@ -76,7 +79,7 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-.5, -.5, .5, -.5, -.5, .5, .5, .5]), gl.STATIC_DRAW);
     var a = gl.getAttribLocation(prog, 'a');
     gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    ['res', 'pos', 'size', 'rot', 'slot', 'grid', 'cardAt', 'cellAt', 'rad', 't', 'px', 'fill', 'ink'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    ['res', 'pos', 'size', 'rot', 'slot', 'grid', 'cardAt', 'cellAt', 'rad', 't', 'px', 'left', 'fill', 'ink'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
     [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]
@@ -85,23 +88,23 @@
   };
   if (!setup()) { relabelOnly(); return; }
 
-  var INK = [.09, .075, .04], GOLD = [.91, .702, .251];
-  var LOOK = { '': [[1, 1, 1], INK], ot: [INK, GOLD], leave: [[.976, .89, .686], INK], off: [[.796, .596, .188], INK] };
   // Fixed pseudo-random numbers, so the pile looks the same on every visit
   var rnd = function (i, k) { var x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
-  var SLOT = [150, 34], COLS = 8, dpr = 1, W = 0, H = 0, cards = [];
+  var SLOT = [420, 44], COLS = 4, big = 26, dpr = 1, W = 0, H = 0, cards = [];
 
   var drawWords = function () {
     var c = document.createElement('canvas'), x = c.getContext('2d'), rows = Math.ceil(cards.length * 2 / COLS);
     c.width = SLOT[0] * COLS * dpr; c.height = SLOT[1] * rows * dpr;
     x.scale(dpr, dpr); x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.font = '600 17px Archivo, "Helvetica Neue", Arial, sans-serif';
-    if ('fontStretch' in x) x.fontStretch = 'semi-condensed';
+    var small = W <= 900;
     cards.forEach(function (k, i) {
-      [long(k.v), short(k.v)].forEach(function (s, j) {
+      [say(k.bar[2]), say(k.bar[small ? 4 : 3])].forEach(function (s, j) {
         var n = i * 2 + j; k.at[j] = [n % COLS, Math.floor(n / COLS)];
+        x.font = '600 ' + (j ? 17 : big) + 'px Archivo, "Helvetica Neue", Arial, sans-serif';
+        if ('fontStretch' in x) x.fontStretch = j ? 'semi-condensed' : 'normal';
         x.fillText(s, (k.at[j][0] + .5) * SLOT[0], (k.at[j][1] + .5) * SLOT[1] + 1);
-        if (!j) k.w = x.measureText(s).width + 34;
+        var w = x.measureText(s).width;
+        if (j) k.left = -k.w1 / 2 + w / 2 + (small ? 8 : 14); else k.w = w + big * (small ? 1.8 : 2.2);
       });
     });
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -109,6 +112,8 @@
     gl.uniform2f(U.grid, COLS, rows); gl.uniform2f(U.slot, SLOT[0], SLOT[1]);
   };
 
+  var rgb = function (hex) { hex = parseInt(hex.trim().slice(1), 16); return [(hex >> 16) / 255, (hex >> 8 & 255) / 255, (hex & 255) / 255]; };
+  var tall = 72;
   var layout = function () {
     var s = stage.getBoundingClientRect(), t = copy.getBoundingClientRect();
     W = s.width; H = s.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -116,18 +121,27 @@
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(U.res, W, H); gl.uniform1f(U.px, 1 / dpr);
     var wide = W > 900;
-    // Free area for the pile: right of the text on desktop, under it on phones
-    var L = wide ? t.right - s.left + 84 : 40, T = wide ? 100 : t.bottom - s.top + 46, R = wide ? W + 10 : W - 40, B = H - 14;
-    cards = cells.filter(function (c) { return c.td.offsetWidth; });
-    var n = cards.length, nx = Math.max(2, Math.round(Math.sqrt(n * (R - L) / (B - T) / 2.4))), ny = Math.ceil(n / nx);
-    cards.map(function (c, i) { return [rnd(i, 1), c]; }).sort(function (a, b) { return a[0] - b[0]; }).forEach(function (pair, i) {
-      var c = pair[1], r = c.td.getBoundingClientRect();
+    // Free area for the messages: right of the text on desktop, under it on phones
+    var box = body.closest('.recap').getBoundingClientRect();
+    var L = box.left - s.left, R = box.right - s.left, T = wide ? 88 : t.bottom - s.top + 10, B = H - (wide ? 24 : innerWidth > 820 ? 22 : 68);   // phones: stay above the language switch
+    // On-time cards lie at the bottom of the pile, so the ones that cause the work stay readable
+    cards = cells.filter(function (c) { return c.td.offsetWidth; })
+      .sort(function (a, b) { return (b.bar[1] === 'here') - (a.bar[1] === 'here'); });
+    big = wide ? 25 : 18;
+    tall = wide ? 72 : 44;
+    var spare = Math.max(0, B - T - (wide ? 590 : 330)) / 2;   // tall screens: keep the pile tight
+    T += tall * .7 + (wide ? spare : 0); B -= tall * .7 + (wide ? spare : spare * 2);
+    cards.forEach(function (c, i) {
+      var r = c.td.getBoundingClientRect(), look = getComputedStyle(c.td);
       c.x1 = r.left - s.left + r.width / 2; c.y1 = r.top - s.top + r.height / 2; c.w1 = r.width; c.h1 = r.height;
-      c.x0 = L + ((i % nx) + .5 + (rnd(i, 2) - .5) * .9) / nx * (R - L);
-      c.y0 = T + (Math.floor(i / nx) + .5 + (rnd(i, 3) - .5) * .9) / ny * (B - T);
-      c.r0 = (rnd(i, 4) - .5) * 1.1; c.ph = rnd(i, 5) * 6.28; c.delay = c.col * .05 + rnd(i, 6) * .12; c.at = [];
+      c.fill = rgb(look.getPropertyValue('--fill')); c.ink = rgb(look.getPropertyValue('--on'));
+      c.r0 = c.bar[5][2]; c.ph = rnd(i, 5) * 6.28; c.delay = rnd(i, 6) * .26; c.at = [];
     });
     drawWords();
+    var rows = cards.some(function (c) { return c.row > 4; }) ? 1 : .88;   // phones show five people
+    cards.forEach(function (c) {
+      c.x0 = L + c.w / 2 + (R - L - c.w) * c.bar[5][0]; c.y0 = T + (B - T) * Math.min(1, c.bar[5][1] / rows);
+    });
   };
 
   var ease = function (x) { x = Math.min(1, Math.max(0, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -148,12 +162,11 @@
       var x = c.x0 + (c.x1 - c.x0) * t + Math.sin(ms / 1500 + c.ph) * 4 * m, y = c.y0 + (c.y1 - c.y0) * t + Math.cos(ms / 1700 + c.ph) * 5 * m;
       var dx = x - mx, dy = y - my, d = Math.sqrt(dx * dx + dy * dy) || 1, push = Math.max(0, 1 - d / 150) * 34 * m;
       c.px = (c.px || 0) + (dx / d * push - (c.px || 0)) * j; c.py = (c.py || 0) + (dy / d * push - (c.py || 0)) * j;
-      var look = LOOK[KIND[c.v[0]] || ''];
       gl.uniform2f(U.pos, x + c.px, y + c.py);
-      gl.uniform2f(U.size, c.w + (c.w1 - c.w) * t, 46 + (c.h1 - 46) * t);
-      gl.uniform1f(U.rot, c.r0 * m); gl.uniform1f(U.rad, 12 - 4 * t); gl.uniform1f(U.t, t);
+      gl.uniform2f(U.size, c.w + (c.w1 - c.w) * t, tall + (c.h1 - tall) * t);
+      gl.uniform1f(U.rot, c.r0 * m); gl.uniform1f(U.rad, 16 - (W > 900 ? 6 : 8) * t); gl.uniform1f(U.left, c.left);
+      gl.uniform3fv(U.fill, c.fill); gl.uniform3fv(U.ink, c.ink); gl.uniform1f(U.t, t);
       gl.uniform2f(U.cardAt, c.at[0][0], c.at[0][1]); gl.uniform2f(U.cellAt, c.at[1][0], c.at[1][1]);
-      gl.uniform3fv(U.fill, look[0]); gl.uniform3fv(U.ink, look[1]);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     });
     if (seen && !(now === 1 && g === 1)) kick();   // finished table needs no more frames

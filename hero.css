@@ -1,25 +1,29 @@
-/* Homepage hero: attendance cards that settle into a recap table. Shared tokens and buttons live in site.css. */
+/* Homepage hero: staff messages that settle into a week schedule. Shared tokens and buttons live in site.css. */
 /* ── Stage ── */
-.hero { display: block; min-height: 0; padding: 0; overflow: visible; background: var(--stage); color: var(--ink); font-family: var(--sans); }
+.hero { display: block; min-height: 0; padding: 0; overflow: visible; }
 .stage { position: relative; min-height: 100vh; min-height: 100svh; padding: 92px 0 32px; display: flex; align-items: center; overflow: hidden; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
 .stage .wrap { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
 .hero-copy { grid-column: 1 / span 5; position: relative; z-index: 1; }
 .hero h1 { font: 750 var(--t1)/.95 var(--sans); font-stretch: 86%; letter-spacing: -.035em; white-space: normal; margin: 0 0 24px; }
-.subs { font-size: var(--t2); line-height: 1.3; font-weight: 500; margin-bottom: 32px; }
+.subs { color: var(--muted); font-size: var(--t2); line-height: 1.3; font-weight: 500; margin-bottom: 32px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* ── Recap table ── */
+/* ── Week schedule: long bars, like events in a calendar ── */
 .recap { grid-column: 6 / span 7; margin: 0; font-size: var(--t3); }
-.recap table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 6px; }
-.recap th { font-weight: 650; padding: 0; }
-.recap thead th { height: 28px; }
-.recap tbody th, .recap .who { width: 76px; text-align: left; }
-.recap td { height: 52px; padding: 0; border-radius: 8px; text-align: center; font-weight: 600; font-stretch: 86%; font-variant-numeric: tabular-nums; background: var(--paper); }
-.recap td.ot { background: var(--ink); color: var(--stage); }
-.recap td.leave { background: #F9E3AF; }
-.recap td.off { background: #CB9830; }
-.recap figcaption { padding: 8px 6px 0; }
+.recap table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 6px 10px; }
+.recap th { font-weight: 600; padding: 0; }
+.recap thead th { height: 28px; color: var(--muted); }
+.recap tbody th, .recap .who { width: 64px; text-align: left; }
+.recap td { height: 46px; padding: 0 14px; border-radius: 10px; font-weight: 600; font-stretch: 88%; white-space: nowrap; background: var(--fill); color: var(--on); }
+/* Status colours, full hex because hero.js reads them too */
+.recap td { --fill: #E8B340; --on: #17130A; }
+.recap td.late { --fill: #EF6A60; }
+.recap td.extra-time { --fill: #4CC38A; }
+.recap td.off { --fill: #3A3A40; --on: #B9B9C0; }
+.recap td.here { --fill: #1D4A34; --on: #9BE5C0; }
+.recap .tight { display: none; }
+.recap figcaption { padding: 6px 6px 0; color: var(--muted); }
 
 /* No JavaScript: no rows to show */
 .recap:has(tbody:empty) { display: none; }
@@ -37,7 +41,7 @@
 .live.tidy .subs p:last-child, .live:not(.tidy) .subs p:first-child { opacity: 1; transform: none; transition-delay: .16s; }
 
 @media (max-width: 900px) {
-  .stage { padding: 76px 0 16px; }
+  .stage { padding: 80px 0 16px; }
   .live .stage { align-items: flex-start; }
   .hero-copy, .recap { grid-column: 1 / -1; }
   .hero h1 { margin-bottom: 14px; }
@@ -45,10 +49,13 @@
   .hero-cta { gap: 8px; }
   .hero-cta .act { flex: 1 1 auto; min-height: 48px; padding: 0 14px; }
   .recap { margin-top: 20px; }
-  .recap table { border-spacing: 4px; }
-  .recap td { height: 34px; }
+  .recap table { border-spacing: 4px 6px; }
+  .recap td { height: 32px; padding: 0 8px; border-radius: 8px; }
+  .recap td.late { padding: 0 4px; }
+  .recap .roomy { display: none; }
+  .recap .tight { display: inline; }
   .recap tbody th, .recap .who { width: 50px; }
-  .recap .wkend, .recap tr.extra { display: none; }
+  .recap tr.extra { display: none; }
 }
 @media (max-width: 520px) {
   /* Phones: one clear button */
@@ -56,4 +63,3 @@
 }
 @media (min-width: 600px) and (max-width: 900px) { .recap td { height: 48px; } }
 @media (min-width: 600px) and (max-width: 900px) { .live .stage { align-items: center; } }
-@media (max-width: 350px) { .recap tr > :nth-child(6) { display: none; } }

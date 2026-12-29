@@ -25,22 +25,27 @@
     /* ── Home: hero ── */
     'Rama Pudjiantoro — Staff attendance, automation & websites for small businesses': 'Rama Pudjiantoro — Absensi karyawan, otomasi & website untuk UMKM',
     'Rama Pudjiantoro builds staff attendance apps, automation, and websites for small businesses in Indonesia.': 'Rama Pudjiantoro membuat aplikasi absensi karyawan, otomasi, dan website untuk UMKM di Indonesia.',
-    'I make staff attendance easy.': 'Saya bikin absensi karyawan jadi gampang.',
+    'I make <em>staff attendance</em> easy.': 'Saya bikin <em>absensi karyawan</em> jadi gampang.',
     'Still adding up attendance by hand before payday?': 'Masih rekap absen manual tiap mau gajian?',
     'Staff clock in, the recap is already done.': 'Karyawan absen, rekapnya langsung jadi.',
     'See my work': 'Lihat proyek saya',
-    'Sample weekly recap': 'Contoh rekap mingguan',
+    'Sample weekly schedule': 'Contoh jadwal seminggu',
     'Name': 'Nama',
-    'Mon': 'Sen', 'Tue': 'Sel', 'Wed': 'Rab', 'Thu': 'Kam', 'Fri': 'Jum', 'Sat': 'Sab', 'Sun': 'Min',
+    'Mon': 'Sen', 'Tue': 'Sel', 'Wed': 'Rab', 'Thu': 'Kam', 'Fri': 'Jum',
 
     /* ── Home: work (also used as "next" links on case studies) ── */
     'Real businesses, running on it today.': 'Dipakai usaha sungguhan, sampai hari ini.',
     '<strong>Omah Kebon.</strong> Clock in from a phone. One tap, done.': '<strong>Omah Kebon.</strong> Absen dari HP, cukup nge-tap.',
     '<strong>Mbaki Carwash.</strong> Daily finances, neatly recorded. No more recaps that take 1,000 years.': '<strong>Mbaki Carwash.</strong> Keuangan harian tercatat rapi. Nggak perlu rekap manual 1000 taun lamanya.',
     '<strong>Ndalem Pleret.</strong> Guests book and pay on their own. No OTA commission.': '<strong>Ndalem Pleret.</strong> Tamu booking dan bayar sendiri. Tanpa komisi OTA.',
-    '<strong>Isyara.</strong> Sign language hand poses, turned into text and speech.': '<strong>Isyara.</strong> Pose tangan bahasa isyarat jadi teks dan suara.',
-    'By hand: 237 min/month': 'Catat manual: 237 menit/bulan',
-    'With the form: 76 min/month': 'Pakai form: 76 menit/bulan',
+    'Web app, attendance': 'Aplikasi web, absensi',
+    'Automation, finances': 'Otomasi, keuangan',
+    'Website, booking': 'Website, booking',
+    'Web app, camera': 'Aplikasi web, kamera',
+    'Daily finances, neatly recorded. No more recaps that take 1,000 years.': 'Keuangan harian tercatat rapi. Nggak perlu rekap manual 1000 taun lamanya.',
+    'Guests book and pay on their own. No OTA commission.': 'Tamu booking dan bayar sendiri. Tanpa komisi OTA.',
+    'Sign language hand poses, turned into text and speech.': 'Pose tangan bahasa isyarat jadi teks dan suara.',
+    'Try the app': 'Coba aplikasinya',
 
     /* ── Home: services ── */
     'Three things I can take off your plate.': 'Tiga hal yang bisa saya ambil alih.',
@@ -53,12 +58,13 @@
     'We talk (online or offline), find the problem, then build a solution made for you.': 'Kita ngobrol (online/offline), ketemu problemnya, lalu build solusi yang customized.',
 
     /* ── Home: about and contact ── */
-    "Hi, I'm Rama.": 'Hai, saya Rama.',
+    "Hello, I'm Rama.": 'Halo, saya Rama.',
     'I also run two family businesses, so I know what makes small businesses sick, inside and out.': 'Saya menyambi sebagai business owner 2 bisnis keluarga, paham luar-dalam soal penyakit UMKM.',
     'I mostly build with n8n and Claude. Client work goes through my studio, Ndalem AI Tech.': 'Saya paling sering pakai n8n dan Claude. Proyek klien saya kerjakan lewat studio saya, Ndalem AI Tech.',
     'Visit Ndalem AI Tech': 'Kunjungi Ndalem AI Tech',
     "What's eating most of your time?": 'Apa yang paling menyita waktumu?',
-    "Let's talk. If my systems turn out not to be the answer, at least we've networked.": 'Gas ngobrol. Kalau ternyata sistem saya bukan solusi bisnismu, minimal kita networking lahh.',
+    "Let's talk.": 'Gas ngobrol.',
+    "If my systems turn out not to be the answer, at least we've networked.": 'Kalau ternyata sistem saya bukan solusi bisnismu, minimal kita networking lahh.',
 
     /* ── Case study: Omah Kebon ── */
     'Omah Kebon — Case Study · Rama Pudjiantoro': 'Omah Kebon — Studi Kasus · Rama Pudjiantoro',
@@ -95,9 +101,7 @@
     '<strong>n8n.</strong> Turns it into daily, weekly, and monthly reports.': '<strong>n8n.</strong> Mengolahnya jadi laporan harian, mingguan, dan bulanan.',
     '<strong>Telegram.</strong> Where the reports arrive.': '<strong>Telegram.</strong> Tempat laporannya masuk.',
     'Cash discrepancies can be found within a day. It used to take up to a month.': 'Selisih kas bisa ketahuan dalam sehari. Dulu bisa sampai sebulan.',
-    'By hand: 236.86 min/month': 'Catat manual: 236,86 menit/bulan',
-    'With the form: 76.15 min/month': 'Pakai form: 76,15 menit/bulan',
-    'Time spent recording and recapping, down 67.85%. Tested August 2026.': 'Waktu catat dan rekap turun 67,85%. Diuji Agustus 2026.',
+    'Recording and recapping takes about a third of the time it used to.': 'Waktu catat dan rekap tinggal sekitar sepertiganya.',
     'What are you still writing down by hand?': 'Apa yang masih kamu catat manual?',
     "Tell me. There's a good chance it can run on its own.": 'Ceritakan saja. Kemungkinan besar itu bisa jalan sendiri.',
 
@@ -126,6 +130,7 @@
     /* ── Image descriptions ── */
     'Leave request screen showing an approved sick leave': 'Layar pengajuan izin dengan izin sakit yang sudah disetujui',
     'Home screen with four large buttons: clock in, clock out, start overtime, end overtime': 'Layar utama dengan empat tombol besar: masuk, pulang, mulai lembur, selesai lembur',
+    'Hand landmarks forming the letter H, with the subtitle H below': 'Titik-titik tangan membentuk huruf H, dengan subtitle H di bawahnya',
     'Attendance history shown as a monthly calendar': 'Riwayat absen dalam bentuk kalender bulanan',
     'Homepage of ndalempleret.com with a button to check availability': 'Halaman utama ndalempleret.com dengan tombol cek ketersediaan',
     'An n8n workflow that reads Google Sheets and sends a report to Telegram': 'Workflow n8n yang membaca Google Sheets lalu mengirim laporan ke Telegram'
