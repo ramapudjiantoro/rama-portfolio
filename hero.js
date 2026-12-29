@@ -10,22 +10,25 @@
 
   // Sample week, names are made up. Every bar is one card in the pile.
   // [days, colour, card text, bar text, short bar text, [x, y, tilt] in the pile]. Texts are [Indonesian, English].
-  var T_ = ['Tepat waktu', 'On time'], LATE = ['Telat 15\'', 'Late 15\''], LATE_ = ['Telat', 'Late'], OT = ['Lembur', 'Overtime'], OFF = ['Libur', 'Day off'];
+  var OK = ['Tepat waktu', 'On time'], OK_ = ['Hadir', 'On time'], SICK = ['Izin sakit', 'Sick leave'], SICK_ = ['Sakit', 'Sick'], OFF = ['Libur', 'Day off'];
+  var late = function (n) { return [[ 'Telat ' + n + ' menit', n + ' minutes late'], ['Telat ' + n + "'", 'Late ' + n + "'"], ['+' + n + "'", '+' + n + "'"]]; };
+  var L10 = late(10), L15 = late(15), L5 = late(5);
   var WEEK = [
-    ['Sari', [2, 'leave', ['Nggak enak badan', 'Not feeling well'], ['Izin sakit', 'Sick leave'], ['Sakit', 'Sick'], [.2, .1, -.16]],
-             [3, 'here', T_, T_, T_, [.74, .04, .13]]],
-    ['Budi', [3, 'here', T_, T_, T_, [.03, .32, .24]],
-             [2, 'leave', ['Acara keluarga', 'Family event'], ['Acara keluarga', 'Family event'], ['Keluarga', 'Family'], [.74, .25, .14]]],
-    ['Joko', [2, 'here', T_, T_, T_, [.97, .43, -.3]],
-             [1, 'late', ['Telat 15 menit', '15 minutes late'], LATE, LATE_, [.36, .38, -.2]],
-             [2, 'extra-time', OT, OT, OT, [.88, .62, .16]]],
-    ['Dewi', [2, 'leave', ['Izin sakit', 'Sick leave'], ['Izin sakit', 'Sick leave'], ['Sakit', 'Sick'], [.1, .56, .15]],
-             [3, 'off', OFF, OFF, OFF, [.56, .53, -.32]]],
-    ['Agus', [3, 'leave', ['Saudara nikahan', 'Cousin\'s wedding'], ['Saudara nikahan', 'Cousin\'s wedding'], ['Nikahan', 'Wedding'], [.46, .74, -.09]],
-             [2, 'here', T_, T_, T_, [.04, .86, -.24]]],
-    ['Rina', [2, 'off', ['Pulang kampung', 'Visiting home'], ['Libur', 'Day off'], OFF, [.95, .84, .2]],
-             [1, 'late', ['Telat 10 menit', '10 minutes late'], ['Telat 10\'', 'Late 10\''], LATE_, [.3, .97, .15]],
-             [2, 'here', T_, T_, T_, [.72, .99, -.12]]]
+    ['Raihan', [2, 'leave', ['Nggak enak badan', 'Not feeling well'], SICK, SICK_, [.2, .1, -.16]],
+               [1, 'late', L10[0], L10[1], L10[2], [.22, .98, .13]],
+               [2, 'here', OK, OK, OK_, [.78, .02, .13]]],
+    ['Nabila', [2, 'here', OK, OK, OK_, [.03, .3, .24]],
+               [1, 'late', L15[0], L15[1], L15[2], [.34, .38, -.2]],
+               [2, 'leave', ['Acara keluarga', 'Family event'], ['Acara keluarga', 'Family event'], ['Keluarga', 'Family'], [.8, .23, .14]]],
+    ['Aldo', [3, 'here', OK, OK, OK_, [.97, .42, -.3]],
+             [2, 'leave', ['Ngonser', 'Concert'], ['Ngonser', 'Concert'], ['Ngonser', 'Concert'], [.62, .5, -.22]]],
+    ['Zahra', [3, 'leave', ['Cuti', 'Annual leave'], ['Cuti', 'Annual leave'], ['Cuti', 'Leave'], [.08, .55, .17]],
+              [2, 'off', OFF, OFF, OFF, [.36, .62, -.1]]],
+    ['Daffa', [3, 'leave', ['Saudara nikahan', 'Cousin\'s wedding'], ['Saudara nikahan', 'Cousin\'s wedding'], ['Nikahan', 'Wedding'], [.56, .73, -.07]],
+              [2, 'extra-time', ['Lembur', 'Overtime'], ['Lembur', 'Overtime'], ['Lembur', 'Overtime'], [.95, .63, .16]]],
+    ['Salsa', [2, 'off', ['Pulang kampung', 'Visiting home'], OFF, OFF, [1, .88, .17]],
+              [1, 'late', L5[0], L5[1], L5[2], [.02, .79, -.24]],
+              [2, 'leave', SICK, SICK, SICK_, [.62, 1, -.12]]]
   ];
   var say = function (pair) { return pair[isID() ? 0 : 1]; };
 
@@ -100,11 +103,10 @@
     cards.forEach(function (k, i) {
       [say(k.bar[2]), say(k.bar[small ? 4 : 3])].forEach(function (s, j) {
         var n = i * 2 + j; k.at[j] = [n % COLS, Math.floor(n / COLS)];
-        x.font = '600 ' + (j ? 17 : big) + 'px Archivo, "Helvetica Neue", Arial, sans-serif';
-        if ('fontStretch' in x) x.fontStretch = j ? 'semi-condensed' : 'normal';
+        x.font = '600 ' + (j ? 16 : big) + 'px Montserrat, "Helvetica Neue", Arial, sans-serif';
         x.fillText(s, (k.at[j][0] + .5) * SLOT[0], (k.at[j][1] + .5) * SLOT[1] + 1);
         var w = x.measureText(s).width;
-        if (j) k.left = -k.w1 / 2 + w / 2 + (small ? 8 : 14); else k.w = w + big * (small ? 1.8 : 2.2);
+        if (j) k.left = -k.w1 / 2 + w / 2 + (small ? 6 : 12); else k.w = w + big * (small ? 1.8 : 2.2);
       });
     });
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -127,7 +129,7 @@
     // On-time cards lie at the bottom of the pile, so the ones that cause the work stay readable
     cards = cells.filter(function (c) { return c.td.offsetWidth; })
       .sort(function (a, b) { return (b.bar[1] === 'here') - (a.bar[1] === 'here'); });
-    big = wide ? 25 : 18;
+    big = wide ? 23 : 17;
     tall = wide ? 72 : 44;
     var spare = Math.max(0, B - T - (wide ? 590 : 330)) / 2;   // tall screens: keep the pile tight
     T += tall * .7 + (wide ? spare : 0); B -= tall * .7 + (wide ? spare : spare * 2);
@@ -185,7 +187,7 @@
   mode();
   if (document.fonts) {
     // Canvas text does not trigger a font download by itself
-    document.fonts.load('600 17px Archivo').then(mode, mode);
+    document.fonts.load('600 16px Montserrat').then(mode, mode);
     document.fonts.ready.then(mode);
   }
   addEventListener('resize', mode);

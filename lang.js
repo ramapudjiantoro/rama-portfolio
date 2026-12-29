@@ -34,7 +34,7 @@
     'Mon': 'Sen', 'Tue': 'Sel', 'Wed': 'Rab', 'Thu': 'Kam', 'Fri': 'Jum',
 
     /* ── Home: work (also used as "next" links on case studies) ── */
-    'Real businesses, running on it today.': 'Dipakai usaha sungguhan, sampai hari ini.',
+    'Real businesses, <em>running on it</em> today.': 'Dipakai usaha <em>sungguhan,</em> sampai hari ini.',
     '<strong>Omah Kebon.</strong> Clock in from a phone. One tap, done.': '<strong>Omah Kebon.</strong> Absen dari HP, cukup nge-tap.',
     '<strong>Mbaki Carwash.</strong> Daily finances, neatly recorded. No more recaps that take 1,000 years.': '<strong>Mbaki Carwash.</strong> Keuangan harian tercatat rapi. Nggak perlu rekap manual 1000 taun lamanya.',
     '<strong>Ndalem Pleret.</strong> Guests book and pay on their own. No OTA commission.': '<strong>Ndalem Pleret.</strong> Tamu booking dan bayar sendiri. Tanpa komisi OTA.',
@@ -48,7 +48,7 @@
     'Try the app': 'Coba aplikasinya',
 
     /* ── Home: services ── */
-    'Three things I can take off your plate.': 'Tiga hal yang bisa saya ambil alih.',
+    'Three things I can <em>take off your plate.</em>': 'Tiga hal yang bisa saya <em>ambil alih.</em>',
     'Attendance': 'Absensi',
     'Clock-ins, leave, overtime. All from a phone.': 'Absen, izin, lembur. Semua dari HP.',
     'Automation': 'Otomasi',
@@ -58,18 +58,19 @@
     'We talk (online or offline), find the problem, then build a solution made for you.': 'Kita ngobrol (online/offline), ketemu problemnya, lalu build solusi yang customized.',
 
     /* ── Home: about and contact ── */
-    "Hello, I'm Rama.": 'Halo, saya Rama.',
+    "Hello, I'm <em>Rama.</em>": 'Halo, saya <em>Rama.</em>',
     'I also run two family businesses, so I know what makes small businesses sick, inside and out.': 'Saya menyambi sebagai business owner 2 bisnis keluarga, paham luar-dalam soal penyakit UMKM.',
     'I mostly build with n8n and Claude. Client work goes through my studio, Ndalem AI Tech.': 'Saya paling sering pakai n8n dan Claude. Proyek klien saya kerjakan lewat studio saya, Ndalem AI Tech.',
     'Visit Ndalem AI Tech': 'Kunjungi Ndalem AI Tech',
     "What's eating most of your time?": 'Apa yang paling menyita waktumu?',
-    "Let's talk.": 'Gas ngobrol.',
+    "Let's <em>talk.</em>": 'Gas <em>ngobrol.</em>',
     "If my systems turn out not to be the answer, at least we've networked.": 'Kalau ternyata sistem saya bukan solusi bisnismu, minimal kita networking lahh.',
 
     /* ── Case study: Omah Kebon ── */
     'Omah Kebon — Case Study · Rama Pudjiantoro': 'Omah Kebon — Studi Kasus · Rama Pudjiantoro',
     'A phone attendance app that replaced the fingerprint machine at Omah Kebon, a wedding venue, guest house, and cafe.': 'Aplikasi absensi lewat HP yang menggantikan mesin fingerprint di Omah Kebon, usaha venue pernikahan, guest house, dan kafe.',
     'Clock in from a phone. One tap, done.': 'Absen dari HP, cukup nge-tap.',
+    'Clock in from a phone. <em>One tap,</em> done.': 'Absen dari HP, cukup <em>nge-tap.</em>',
     'Omah Kebon runs a wedding venue, guest house, and cafe. This app replaced its fingerprint machine.': 'Omah Kebon punya venue pernikahan, guest house, dan kafe. Aplikasi ini menggantikan mesin fingerprint-nya.',
     'Leave requests, clock-in, and history (test account).': 'Pengajuan izin, absen, dan riwayat (akun uji coba).',
     'The fingerprint machine kept failing.': 'Mesin fingerprint sering error.',
@@ -88,7 +89,7 @@
     /* ── Case study: Mbaki Carwash ── */
     'Mbaki Carwash — Case Study · Rama Pudjiantoro': 'Mbaki Carwash — Studi Kasus · Rama Pudjiantoro',
     'Daily carwash finances recorded through a Google Form, then turned into reports on Telegram with n8n.': 'Keuangan harian cuci mobil dicatat lewat Google Form, lalu diolah n8n jadi laporan di Telegram.',
-    'Daily finances, neatly recorded.': 'Keuangan harian tercatat rapi.',
+    'Daily finances, <em>neatly recorded.</em>': 'Keuangan harian <em>tercatat rapi.</em>',
     'Mbaki Carwash used to keep its records on paper. Now staff fill in a form, and the report arrives on Telegram.': 'Dulu Mbaki Carwash mencatat di kertas. Sekarang karyawan isi form, laporannya masuk ke Telegram.',
     'One of the workflows in n8n.': 'Salah satu workflow-nya di n8n.',
     'Everything was on paper.': 'Semuanya di kertas.',
@@ -108,7 +109,7 @@
     /* ── Case study: Ndalem Pleret ── */
     'Ndalem Pleret Guest House — Case Study · Rama Pudjiantoro': 'Ndalem Pleret Guest House — Studi Kasus · Rama Pudjiantoro',
     'A direct-booking website with QRIS payments that frees a guest house from OTA commissions.': 'Website booking langsung dengan pembayaran QRIS yang membebaskan guest house dari komisi OTA.',
-    'Guests book and pay on their own.': 'Tamu booking dan bayar sendiri.',
+    'Guests book and pay <em>on their own.</em>': 'Tamu booking dan <em>bayar sendiri.</em>',
     'Almost every booking at Ndalem Pleret used to come through an OTA, with a commission. Now it has its own channel.': 'Dulu hampir semua booking di Ndalem Pleret lewat OTA dan kena komisi. Sekarang ada jalur sendiri.',
     'Visit the live site': 'Buka website-nya',
     'The homepage of ndalempleret.com.': 'Halaman utama ndalempleret.com.',
