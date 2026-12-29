@@ -59,9 +59,19 @@
   .recap tr.extra { display: none; }
 }
 @media (max-width: 520px) {
-  /* Phones: one clear button */
+  /* Spacing and rows grow with the height of the phone */
+  .stage { padding-top: calc(var(--nav) + clamp(14px, 8svh - 38px, 48px)); }
+  .hero h1 em { display: block; white-space: nowrap; }
+  .hero h1 { margin-bottom: 12px; }
+  .subs { margin-bottom: 18px; }
+  /* One clear button */
+  .hero-cta .act { min-height: 52px; }
   .hero-cta .act:not(.solid) { display: none; }
+  .recap { margin-top: clamp(14px, 6svh - 26px, 32px); }
+  .recap table { border-spacing: 4px 6px; margin: 0 -4px; width: calc(100% + 8px); }
+  .recap td { height: clamp(32px, 5.4svh - 4px, 44px); }
+  .recap figcaption { padding: 4px 0 0; }
 }
 @media (min-width: 600px) and (max-width: 900px) { .recap td { height: 48px; } }
 @media (min-width: 600px) and (max-width: 900px) { .live .stage { align-items: center; } }
-@media (max-width: 340px) { .recap td { padding: 0 3px; letter-spacing: -.05em; } }
+@media (max-width: 340px) { .recap figcaption { display: none; } .recap td { padding: 0 3px; letter-spacing: -.05em; } }

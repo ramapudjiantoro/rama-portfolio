@@ -126,13 +126,13 @@
     var wide = W > 900;
     // Free area for the messages: right of the text on desktop, under it on phones
     var box = body.closest('.recap').getBoundingClientRect();
-    var L = box.left - s.left, R = box.right - s.left, T = wide ? 88 : t.bottom - s.top + 10, B = H - (wide ? 24 : innerWidth > 820 ? 22 : 68);   // phones: stay above the language switch
+    var L = box.left - s.left, R = box.right - s.left, T = wide ? 88 : t.bottom - s.top + 10, B = H - (wide ? 24 : 20);
     // On-time cards lie at the bottom of the pile, so the ones that cause the work stay readable
     cards = cells.filter(function (c) { return c.td.offsetWidth; })
       .sort(function (a, b) { return (b.bar[1] === 'here') - (a.bar[1] === 'here') || a.bar[6] - b.bar[6]; });
     big = wide ? 23 : 17;
-    tall = wide ? 72 : 44;
-    var spare = Math.max(0, B - T - (wide ? 590 : 330)) / 2;   // tall screens: keep the pile tight
+    tall = wide ? 72 : 46;
+    var spare = Math.max(0, B - T - (wide ? 590 : 430)) / 2;   // tall screens: keep the pile tight
     T += tall * .7 + (wide ? spare : 0); B -= tall * .7 + (wide ? spare : spare * 2);
     cards.forEach(function (c, i) {
       var r = c.td.getBoundingClientRect(), look = getComputedStyle(c.td);
@@ -199,9 +199,9 @@
   var mode = function () {
     var on = !calm.matches && !lost && innerHeight >= 540;
     hero.classList.toggle('live', on);
-    // The table must fit under the text without being cut or covered by the language switch
+    // The table must fit under the text without being cut
     var room = stage.getBoundingClientRect().bottom - body.getBoundingClientRect().bottom;
-    if (on && room < (innerWidth > 820 ? 16 : 60)) { on = false; hero.classList.remove('live'); }
+    if (on && room < 16) { on = false; hero.classList.remove('live'); }
     if (on) { layout(); now = goal(); kick(); }
   };
   mode();

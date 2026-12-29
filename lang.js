@@ -217,7 +217,6 @@
       collect(document.body);
       var cta = document.querySelector('.nav-cta');
       if (cta) cta.insertBefore(makeSwitch('in-nav'), cta.firstChild);
-      document.body.appendChild(makeSwitch('floating'));
       apply(lang);
     } finally { root.style.visibility = ''; }
   });

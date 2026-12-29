@@ -74,7 +74,7 @@
     if (svc) {   // hold the services still only when all of it fits on the screen
       svc.classList.remove('pin');
       var wrap = svc.querySelector('.wrap');
-      svc.classList.toggle('pin', root.classList.contains('anim') && wrap.offsetHeight < H - 68 - (innerWidth > 820 ? 40 : 76));
+      svc.classList.toggle('pin', root.classList.contains('anim') && wrap.offsetHeight < H - 68 - 40);
     }
     var max = root.scrollHeight - H, pinned = svc && svc.classList.contains('pin');
     tallest = max;
@@ -135,7 +135,11 @@
     var aim = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (aim && !touched) aim.scrollIntoView({ behavior: 'instant' });
   });
-  addEventListener('resize', measure);
+  var width = innerWidth;
+  addEventListener('resize', function () {   // a phone's address bar sliding away is not a new layout
+    if (innerWidth === width && Math.abs(innerHeight - H) < 130 && matchMedia('(pointer: coarse)').matches) return;
+    width = innerWidth; measure();
+  });
 
   // Confirm the click while WhatsApp opens
   document.querySelectorAll('[data-wa]').forEach(function (a) {
